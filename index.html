@@ -1,421 +1,194 @@
 <!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <title>Inspired with Ardan</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        /* Very messy code, Going to Fix this, My VS somehow cannot save the CSS file*/
-        body, html {
-            height: 100%;
-            margin: 0;
-        }
-
-        a {
-            text-decoration: none;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        @media screen and (max-width: 769px) {
-
-            .boxer {
-                margin-right: 5px;
-                margin-left: 5px;
-            }
-
-            .container {
-                padding: 50px 35px !important;
-                font-size: 14px !important;
-                line-height: 20px !important;
-            }
-
-            .special {
-                display: none;
-            }
-
-            .phone-alt {
-                display: block !important;
-            }
-        }
-
-        .parallex {
-            position: relative;
-            background-attachment: fixed;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
-
-        .toppart {
-            background-image: url("img/People.jpg");
-            min-height: 100%;
-        }
-
-        .caption {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            width: 100%;
-            text-align: center;
-        }
-
-        .boxer {
-            display: inline-block;
-            background-color: rgb(105, 105, 105);
-            border-radius: 4px;
-            opacity: 0.8;
-        }
-
-            .boxer a {
-                font-size: 18px;
-                text-align: center;
-                line-height: 25px;
-                letter-spacing: 10px;
-                padding: 15px 10px;
-                color: white;
-                display: block;
-                cursor: pointer;
-            }
-
-                .boxer a:hover {
-                    background-color: black;
-                }
-
-        .face {
-            margin: 0 auto;
-            display: block;
-            height: 250px;
-            width: 250px;
-            margin-bottom: 15px;
-        }
-
-        .container {
-            padding: 50px 80px;
-        }
-
-            .container p {
-                text-align: justify;
-            }
-
-        .mid-top {
-            background-image: url("img/Ship.jpg");
-            min-height: 500px;
-        }
-
-        @-webkit-keyframes fade {
-            from {
-                opacity: .4
-            }
-
-            to {
-                opacity: 1
-            }
-        }
-
-        .fade {
-            -webkit-animation-name: fade;
-            -webkit-animation-duration: 1.5s;
-            animation-name: fade;
-            animation-duration: 1.5s;
-        }
-
-        @keyframes fade {
-            from {
-                opacity: .4
-            }
-
-            to {
-                opacity: 1
-            }
-        }
-
-        .page {
-            display: none;
-        }
-
-        .prev, .next {
-            cursor: pointer;
-            position: absolute;
-            top: 50%;
-            width: auto;
-            margin-top: -22px;
-            padding: 16px;
-            color: white;
-            font-weight: bold;
-            font-size: 18px;
-            transition: 0.6s ease;
-            border-radius: 0 3px 3px 0;
-            user-select: none;
-            background-color: rgba(0,0,0,0.3)
-        }
-
-        .next {
-            right: 5.856%;
-            border-radius: 3px 0 0 3px;
-        }
-
-            .prev:hover, .next:hover {
-                background-color: rgba(0,0,0,0.8);
-            }
-
-        .header {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .icon {
-            margin-right: 15px;
-            flex: auto;
-            text-align: center;
-        }
-
-            .icon img {
-                display: block;
-                height: 250px;
-                width: 250px;
-                margin: 0 auto;
-            }
-
-        .icon-text {
-            width: 100%;
-            margin-top: 15px;
-            font-size: 20px;
-        }
-
-        .special {
-            position: relative;
-        }
-
-        .flex-list {
-            display: flex;
-            width: 100%;
-            padding: 10px 10px 10px 10px;
-        }
-
-        .question-block {
-            background-color: lightslategrey;
-            position: relative;
-            width: 250px;
-        }
-
-        .question-text {
-            position: absolute;
-            top: 50%;
-            width: 100%;
-            color: white;
-            font-size: 25px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .phone-alt {
-            display: none;
-        }
-
-        .mid-bot {
-            background-image: url("img/Sea.jpg");
-            min-height: 75%;
-        }
-
-        .bot {
-            background-image: url("img/topBG.jpg");
-            min-height: 100%;
-        }
-
-        /* coloring of container here*/
-        .first {
-            background-color: rgb(255 255 255);
-            color: rgb(100 100 100);
-        }
-
-        .second {
-            background-color: rgb(35, 35, 35);
-            color: white;
-        }
-
-        .third {
-            background-color: rgb(100 100 100);
-            color: rgb(255 255 255);
-        }
-
-        .footer {
-            background-color: rgb(100 100 100);
-            padding-top: 10px;
-            padding-bottom: 10px;
-            text-align: center;
-        }
-
-        /* FOOTER CONTENTS*/
-        .btn {
-            padding: 12px 24px;
-            color: white;
-            display: inline-block;
-            opacity: 0.95;
-            border-radius: 4px;
-            text-align: center;
-        }
-
-        .btn-wrapper{
-            padding-bottom: 10px;   
-        }
-
-        .main-menu {
-            padding: 15px 40px;
-            background-color: rgb(140,140, 140);
-            cursor: pointer;
-            box-shadow: 0 7px rgb(35, 35, 35);
-        }
-
-            .main-menu:active {
-                position: relative;
-                top: 7px;
-                box-shadow: none;
-            }
-
-        /* ENDS HERE*/
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aulia Rahman Ardan | Doctor and web developer</title>
+  <meta name="description" content="Aulia Rahman Ardan is a general medical officer in Depok, Indonesia, who also builds websites and software for medicine.">
+  <meta name="theme-color" content="#e6c4d3">
+  <link rel="canonical" href="https://auliaardan.github.io/inspired/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Aulia Rahman Ardan">
+  <meta property="og:description" content="Doctor in Depok, Indonesia. Builds websites and software for medicine.">
+  <meta property="og:url" content="https://auliaardan.github.io/inspired/">
+  <meta property="og:image" content="https://auliaardan.github.io/inspired/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="parallex toppart">
-        <div class="caption">
-            <img src="img/Face.png" class="face" href="#" />
-            <div class="boxer">
-                <a href="https://www.linkedin.com/in/aulia-rahman-ardan-361a66141/">
-                    Aulia Rahman Ardan
-                </a>
-            </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="nav-name" href="#top">Aulia Rahman Ardan</a>
+    <nav aria-label="Main">
+      <a href="#clinic">Clinic</a>
+      <a href="#code">Code</a>
+      <a href="#papers">Papers</a>
+      <a class="nav-cta" href="https://www.linkedin.com/in/aulia-rahman-ardan-361a66141/">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <picture>
+        <source media="(max-width: 700px)" srcset="assets/photos/sea-1200.webp">
+        <img class="hero-photo" src="assets/photos/sea-2400.webp" width="2400" height="1534" alt="" fetchpriority="high">
+      </picture>
+      <p class="hero-line">I look after patients in Depok, Indonesia, and build websites for medicine.</p>
+      <h1>
+        <span class="sr">Aulia Rahman Ardan</span>
+        <span class="hero-first" aria-hidden="true">Aulia Rahman</span>
+        <span class="hero-name" id="letters" aria-hidden="true"><span>A</span><span>R</span><span>D</span><span>A</span><span>N</span></span>
+      </h1>
+      <p class="hero-hint" id="hint" hidden>Grab a letter and throw it.</p>
+    </section>
+
+    <section class="about">
+      <button class="portrait" id="portrait" type="button" aria-label="Bounce the portrait">
+        <img src="assets/photos/ardan.webp" width="760" height="760" alt="Aulia Rahman Ardan, smiling, in glasses and a white collarless shirt">
+      </button>
+      <div class="about-text">
+        <p class="lead">I’m a general medical officer at a primary care clinic with its own emergency room. I see about 30 patients a day, children and adults.</p>
+        <p>I’m often the only doctor on site, with a supervisor on call. Away from the clinic I write software, mostly for people who work in health.</p>
+        <p>I hold the AMC Certificate (2026) and I’m looking for a supervised JMO or RMO job in Australia from January 2027. Regional and rural are welcome.</p>
+      </div>
+    </section>
+
+    <section class="beat" aria-labelledby="beat-h">
+      <div class="beat-text">
+        <h2 id="beat-h" class="jump">Keep the beat</h2>
+        <p>Good CPR runs at 100 to 120 compressions a minute. I’ve taught basic life support to clinic staff who aren’t clinicians, and tempo is worth practising. Press 30 times and see if you can hold it.</p>
+        <p class="small">This is a tempo game. It doesn’t replace a first aid course.</p>
+      </div>
+      <div class="beat-game">
+        <button id="press" class="press" type="button"><span id="press-label">Press</span></button>
+        <div class="beat-read">
+          <p class="beat-num"><span id="bpm">0</span> <span class="unit">a minute</span></p>
+          <p id="verdict" class="verdict" aria-live="polite">Press the button to start.</p>
+          <div class="gauge" aria-hidden="true"><i class="gauge-band"></i><i class="gauge-dot" id="dot"></i><b style="left:40%">100</b><b style="left:60%">120</b></div>
+          <p class="small"><span id="count">0</span> of 30</p>
         </div>
-    </div>
+      </div>
+      <canvas id="strip" class="strip" aria-hidden="true"></canvas>
+    </section>
 
-    <div class="container first">
-        <h3 style="text-align:center">About me:</h3>
-        <p>
-            Inspirations knows no bound, and I am always thriving to learn new things. The best place to get inspired is in Indonesia, the soil where I was born and raised. Till date, I have acquired many new knowledges in medicine and healthcare while expanding my wings in programming, data science and machine learning. I am currently studying in the Faculty of Medicine in University of Indonesia. Additionally, I have completed my double degree for Bachelor of Biomedical Science in Melbourne University where I have learned different insights particularly on research and biostatistics.<br><br>My love for technology dates way back and it kicked-off with a harmless joke for my friends by creating a <span style="font-style:italic;">phishy</span> website. For the past 2 years I have dedicated myself to learn different programming languages. Learning programming was not an easy task due to my filled schedule as a medical student however my thirst of knowledge enabled me to practice both the art of medicine and programming. Different organizational skill sets were obtained through several events that I helped organized, particularly the most memorable one was Open House FKUI 2018 where I was the project officer. My main area of interest is game development, data science and web development with a side hobby of IoT projects. However, I am open to other areas that may further strengthen and apply my programming knowledge.  If learning was a pit, I would fall in love with programming and data’s all over again. I am always seeking for new opportunities that may further my skillsets, and for collaborations with like-minded people.
-            <br />I hope this this page will inspire you
-        </p>
-    </div>
+    <section class="clinic" id="clinic" aria-labelledby="clinic-h">
+      <h2 id="clinic-h" class="jump">In the clinic</h2>
+      <ol class="jobs">
+        <li>
+          <p class="when">Aug 2025 to now</p>
+          <div>
+            <h3>General Medical Officer</h3>
+            <p class="where">Klinik Pratama Malino Citra Medika, Depok</p>
+            <p>Outpatient and emergency care for adults and children. I assess and stabilise acute problems such as chest pain, breathlessness, suspected sepsis and trauma, and arrange urgent transfers. I also follow up long-term conditions.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Feb to Aug 2025</p>
+          <div>
+            <h3>Medical Intern, community</h3>
+            <p class="where">Puskesmas Ratu Jaya, Depok</p>
+            <p>Supervised care for adults, children and mothers at a government health centre, including chronic disease, immunisation and public health programmes.</p>
+          </div>
+        </li>
+        <li>
+          <p class="when">Aug 2024 to Feb 2025</p>
+          <div>
+            <h3>Medical Intern, hospital</h3>
+            <p class="where">Hasanah Graha Afiah Hospital, Depok</p>
+            <p>Weekly rotations through the emergency department, wards and intensive care of a 122-bed hospital. In emergency I saw 20 to 25 patients a shift at busy times, alongside a senior doctor.</p>
+          </div>
+        </li>
+      </ol>
 
-    <div class="parallex mid-top">
-    </div>
-
-    <div class="container special second">
-        <div class="header">
-            <h3 style="font-size: 24px;margin-top: 0;">Current skills:</h3>
+      <div class="study">
+        <div>
+          <h3>Degrees</h3>
+          <ul>
+            <li><b>Master of Public Health</b> Imperial College London, online, due 2028</li>
+            <li><b>Doctor of Medicine</b> Universitas Indonesia, 2024</li>
+            <li><b>Bachelor of Medicine</b> Universitas Indonesia, 2022</li>
+            <li><b>Bachelor of Medical Science</b> University of Melbourne, 2021</li>
+          </ul>
         </div>
-        <div class="slide-container">
-            <div class="page fade">
-                <div class="flex-list">
-                    <div class="icon">
-                        <img src="img/medicine.png" />
-                        <div class="icon-text">
-                            Medicine
-                        </div>
-                    </div>
-
-                    <div class="icon">
-                        <img src="img/dataScience.png" />
-                        <div class="icon-text">
-                            Data visualization<br />Machine learning<br>Data mining
-                        </div>
-                    </div>
-
-                    <div class="icon">
-                        <img src="img/problem.png" />
-                        <div class="icon-text">
-                            C# Python<br />Game development<br />Data algorithms
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="page fade">
-                <div class="flex-list">
-                    <div class="icon">
-                        <img src="img/Biostatistics.png" />
-                        <div class="icon-text">
-                            Bio-statistics
-                        </div>
-                    </div>
-
-                    <div class="icon">
-                        <img src="img/webDev.png" />
-                        <div class="icon-text">
-                            Web development<br />HTML & CSS<br />Node.JS & JS
-                        </div>
-                    </div>
-
-                    <div class="icon question-block">
-                        <div class="question-text">
-                            And many more to come...
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div>
+          <h3>Certificates</h3>
+          <ul>
+            <li><b>AMC Certificate</b> MCQ passed 2025, clinical exam passed 2026</li>
+            <li><b>Advanced Trauma Life Support</b> valid to August 2029</li>
+            <li><b>Advanced Cardiac Life Support</b> valid to July 2028</li>
+            <li><b>Occupational health for company doctors</b> Hiperkes, 2025</li>
+            <li><b>Australian clinical courses</b> 542 RACGP-approved CPD hours, 2025 to 2026</li>
+          </ul>
         </div>
+      </div>
+    </section>
 
-        <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
-        <a class="next" onclick="plusSlides(1)">&#10095;</a>
-    </div>
-    <script>
-        var slideIndex = 1;
-        showSlides(slideIndex);
+    <section class="skills" aria-labelledby="skills-h">
+      <div class="skills-head">
+        <h2 id="skills-h" class="jump">What I can do</h2>
+        <p class="key"><span class="k-med">Medicine</span> <span class="k-res">Research</span> <span class="k-code">Code and languages</span></p>
+        <button id="shake" class="btn" type="button" hidden>Shake the box</button>
+      </div>
+      <ul class="pit" id="pit">
+        <li class="med">ECG</li><li class="code">Django</li><li class="med">Suturing</li><li class="res">Biostatistics</li>
+        <li class="med">IV cannulation</li><li class="code">Python</li><li class="med">Defibrillation</li><li class="res">Meta-analysis</li>
+        <li class="med">Wound care</li><li class="code">JavaScript</li><li class="med">Venepuncture</li><li class="res">Data analysis</li>
+        <li class="med">Nasogastric tubes</li><li class="code">C#</li><li class="med">Incision and drainage</li><li class="res">Public health</li>
+        <li class="med">Urinary catheters</li><li class="code">HTML and CSS</li><li class="med">Trauma care</li><li class="code">English</li>
+        <li class="res">Systematic reviews</li><li class="code">Bahasa Indonesia</li>
+      </ul>
+    </section>
 
-        function plusSlides(n) {
-            showSlides(slideIndex += n);
-        }
+    <section class="code-sec" id="code" aria-labelledby="code-h">
+      <h2 id="code-h" class="jump">Things I’ve built</h2>
+      <ul class="builds" id="builds">
+        <li><a href="https://inapro.org"><h3>INAPRO</h3><p>A national database for urological cancer data in Indonesia, built with Django.</p><span class="yr">2024</span></a></li>
+        <li><a href="https://jakartaurologymedicalupdate.com"><h3>Jakarta Urology Medical Update</h3><p>The website for a yearly urology seminar. I built it in 2024 and redesigned it for 2026.</p><span class="yr">2026</span></a></li>
+        <li><a href="https://github.com/auliaardan/video-transcriber-offline"><h3>Offline video transcriber</h3><p>Turns long recordings into text on your own computer, so nothing gets uploaded.</p><span class="yr">GitHub</span></a></li>
+        <li><a href="https://paradetra.com/"><h3>Parade Tri Aksata</h3><p>Company site for an agarwood trader.</p><span class="yr">2025</span></a></li>
+        <li><a href="https://www.mataralogistik.id/"><h3>Matara</h3><p>Company site for a logistics firm.</p><span class="yr">2024</span></a></li>
+        <li><a href="https://daritanah.com/"><h3>Daritanah</h3><p>Company site for a trading firm.</p><span class="yr">2024</span></a></li>
+        <li><a href="https://auliaardan.github.io/depression-infoweb/"><h3>All about depression</h3><p>An illustrated guide to what depression is and how it works.</p><span class="yr">2023</span></a></li>
+        <li><a href="https://auliaardan.github.io/The-Quizzerp-Web/"><h3>The Quizzerp</h3><p>Students write their own questions, then test themselves on them.</p><span class="yr">2022</span></a></li>
+        <li class="nolink"><div><h3>Lomba Makan Kerupuk</h3><p>A cracker-eating contest in augmented reality. It won Snapchat’s Independence Day creator challenge.</p><span class="yr">2021</span></div></li>
+      </ul>
+      <p class="more"><a href="https://github.com/auliaardan">More on GitHub</a></p>
+    </section>
 
-        function currentSlide(n) {
-            showSlides(slideIndex = n);
-        }
+    <section class="papers" id="papers" aria-labelledby="papers-h">
+      <h2 id="papers-h" class="jump">Papers</h2>
+      <ul>
+        <li><a href="https://doi.org/10.3390/jor3040019">The Role of Nintedanib in the Treatment of Progressive Pulmonary Fibrosis of Autoimmune-Related Interstitial Lung Disease</a><p>Journal of Respiration, 2023</p></li>
+        <li><a href="https://doi.org/10.1063/5.0200800">In vitro study of alkyl gallates as a growth inhibitor of cervical HeLa cancer cells</a><p>AIP Conference Proceedings, 2024</p></li>
+        <li><span>Holmium Laser Enucleation of the Prostate (HoLEP) Techniques in Focus: Systematic Review and Meta-Analysis of Perioperative Outcomes</span><p>Podium poster, UAA Congress 2024</p></li>
+        <li><span>Antioxidant and Cytotoxic Activity of Auricularia Polytricha Extract towards Colon Cancer Cell Line HT-29</span><p>Bachelor’s thesis, 2021, funded by a PUTI Saintekes grant</p></li>
+      </ul>
+      <p class="papers-note">In 2024 I was a research assistant in urology and in dermatology at FKUI/RSCM. I also led the 15th Common Urologic Problems in Daily Practice meeting in 2023.</p>
+    </section>
 
-        function showSlides(n) {
-            var i;
-            var slides = document.getElementsByClassName("page");
-            console.log(slides);
-            if (n > slides.length) {
-                slideIndex = 1;
-            }
-            if (n < 1) {
-                slideIndex = slides.length;
-            }
-            for (i = 0; i < slides.length; i++) {
-                slides[i].style.display = "none";
-            }
-            slides[slideIndex - 1].style.display = "block";
-        }
-    </script>
+    <section class="photos" aria-labelledby="photos-h">
+      <h2 id="photos-h" class="jump">I take photos too</h2>
+      <div class="table" id="table">
+        <img src="assets/photos/ship.webp" width="1000" height="568" loading="lazy" draggable="false" alt="An orange fishing boat alone on a choppy sea at dusk">
+        <img src="assets/photos/clock.webp" width="1000" height="667" loading="lazy" draggable="false" alt="An old clock face lit against black">
+        <img src="assets/photos/windows.webp" width="1000" height="504" loading="lazy" draggable="false" alt="People leaning out of a window in a white building with a red tiled roof">
+      </div>
+    </section>
 
-    <div class="container phone-alt second">
-        <h3 style="text-align:center">Current skills:</h3>
-        <p>
-            I can solve problems with python and C#, especially those regarding data and algorithms. I am currently enhancing my knowledge in machine learning using binary search tree, image classification and many more. Developing games is one of my favourite hobbies using C# as its core. I am confident in my skills to develop web applications that is according to the needs of the end-user. I will never stop learning, and many more skills will be acquired.
-        </p>
-    </div>
+    <section class="contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" class="jump">Hiring, or building something for health?</h2>
+      <div class="contact-links">
+        <a class="btn big" href="https://www.linkedin.com/in/aulia-rahman-ardan-361a66141/">Message me on LinkedIn</a>
+        <a class="btn big ghost" id="mail" href="#contact" hidden>Send an email</a>
+      </div>
+    </section>
+  </main>
 
-    <div class="parallex mid-bot">
-    </div>
+  <footer><p>Aulia Rahman Ardan. All photographs of places are my own.</p></footer>
 
-    <div class="container third">
-        <h3 style="text-align:center">Goals:</h3>
-        <p style="text-align: center;">
-            1.	Create new opportunities for myself and for many people<br />
-            2.	Inspire people<br />
-            3.	Lifelong learning
-        </p>
-    </div>
-
-    <div class="parallex bot">
-    </div>
-
-    <div class="footer">
-        <h3 style="color: white; padding-top: 10px; margin-top: 0;">Many more features incoming, including tutorials!</h3>
-        <div class="btn-wrapper">
-            <a href="https://linktr.ee/InspiredByArdan"><span class="btn main-menu">Coming soon!</span></a>
-        </div>
-    </div>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
